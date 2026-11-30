@@ -439,6 +439,17 @@ body.modal-open {
   color: var(--ink-black);
 }
 
+.faq-inline-link {
+  color: var(--brand-purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-inline-link:hover,
+.faq-inline-link:focus-visible {
+  opacity: 0.78;
+}
+
 /* Section Contact (widget Instagram + mail) */
 .contact-section .content-inner {
   width: calc(100% - 2 * var(--side-gutter));

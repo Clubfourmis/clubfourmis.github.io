@@ -600,23 +600,22 @@
     });
   });
 
-  // Protection anti-scraping : reconstruit l'adresse mail uniquement en JS
-  const mailLink = document.getElementById('contactMailLink');
-  if (mailLink) {
+  // Protection anti-scraping : reconstruit les adresses mail uniquement en JS (Contact + FAQ)
+  document.querySelectorAll('.js-mail-link').forEach((mailLink) => {
     const user = mailLink.dataset.user || '';
     const domain = mailLink.dataset.domain || '';
-    if (user && domain) {
-      const email = `${user}\u0040${domain}`;
-      mailLink.textContent = email;
+    if (!user || !domain) return;
 
-      const activateMailto = () => {
-        mailLink.href = `mailto:${email}`;
-      };
+    const email = `${user}\u0040${domain}`;
+    mailLink.textContent = email;
 
-      mailLink.addEventListener('mouseenter', activateMailto, { once: true });
-      mailLink.addEventListener('focus', activateMailto, { once: true });
-      mailLink.addEventListener('touchstart', activateMailto, { once: true, passive: true });
-      mailLink.addEventListener('click', activateMailto);
-    }
-  }
+    const activateMailto = () => {
+      mailLink.href = `mailto:${email}`;
+    };
+
+    mailLink.addEventListener('mouseenter', activateMailto, { once: true });
+    mailLink.addEventListener('focus', activateMailto, { once: true });
+    mailLink.addEventListener('touchstart', activateMailto, { once: true, passive: true });
+    mailLink.addEventListener('click', activateMailto);
+  });
 })();
