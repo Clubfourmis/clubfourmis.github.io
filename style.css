@@ -189,7 +189,7 @@ body.modal-open {
 .hero-tagline {
   position: absolute;
   right: clamp(1.25rem, 4.5vw, 4rem);
-  bottom: clamp(5rem, 10vh, 10rem);
+  top: clamp(5rem, 10vh, 10rem);
   z-index: 5;
   margin: 0;
   max-width: calc(100% - 2.5rem);
@@ -200,7 +200,7 @@ body.modal-open {
   letter-spacing: 0.04em;
   text-align: right;
   color: var(--brand-purple);
-  -webkit-text-stroke: clamp(4px, 0.45vw, 7px) #fff;
+  -webkit-text-stroke: clamp(4px, 0.45vw, 7px) var(--brand-pale);
   paint-order: stroke fill;
   pointer-events: none;
 }
